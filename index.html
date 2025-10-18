@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Blessing</title>
+<style>
+    body {
+        background-color: #ffffff; /* initial input screen */
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        text-align: center;
+        transition: background-color 0.2s;
+    }
+    #message, #finalMessage {
+        display: none;
+        font-size: 1.5em;
+        max-width: 600px;
+        opacity: 0;
+        transition: opacity 2s;
+    }
+    a {
+        color: red; /* changed link color to red */
+        text-decoration: none;
+        font-weight: bold;
+    }
+    a:hover {
+        text-decoration: underline;
+    }
+</style>
+</head>
+<body>
+
+<div id="inputSection">
+    <label for="blessingInput">Enter the phrase:</label><br><br>
+    <input type="text" id="blessingInput" placeholder="Type here...">
+    <button onclick="checkInput()">Submit</button>
+</div>
+
+<div id="message">
+    Congratulations, thanks for playing!<br>
+    You are proud parents to a precious baby...
+</div>
+
+<div id="finalMessage">
+    My namesake it is not (thanks a lot Isaiah you suck).<br>
+    If it were up to precious this one would have stuck.<br>
+    Don’t tyre out now it’s only code. Perk up nerds <br>
+    <a href="https://taylorc96.github.io/thefunhasjustbegun/" target="_blank">The Fun Has Just Begun</a>.
+</div>
+
+<script>
+let flashInterval;
+
+function startFlashing(duration, callback) {
+    const colors = ['#ff69b4', '#1e90ff']; // pink and blue
+    let index = 0;
+    flashInterval = setInterval(() => {
+        document.body.style.backgroundColor = colors[index % 2];
+        index++;
+    }, 200);
+
+    setTimeout(() => {
+        clearInterval(flashInterval);
+        if(callback) callback();
+    }, duration);
+}
+
+function checkInput() {
+    const input = document.getElementById('blessingInput').value.trim();
+    if(input.toLowerCase() === "the blessing") {
+        document.getElementById('inputSection').style.display = 'none';
+        const message = document.getElementById('message');
+        message.style.display = 'block';
+        message.style.opacity = 1;
+
+        // Extended pink/blue flashing after message
+        startFlashing(4000, () => {
+            // Smooth fade to black
+            document.body.style.transition = 'background-color 1.5s';
+            document.body.style.backgroundColor = 'black';
+
+            setTimeout(() => {
+                message.style.display = 'none';
+                const finalMessage = document.getElementById('finalMessage');
+                finalMessage.style.display = 'block';
+                finalMessage.style.opacity = 1; // slow fade in
+            }, 1500);
+        });
+    } else {
+        alert("That's not the phrase. Try again!");
+    }
+}
+</script>
+
+</body>
+</html>
